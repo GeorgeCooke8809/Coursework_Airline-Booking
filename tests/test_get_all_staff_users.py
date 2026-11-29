@@ -14,7 +14,8 @@ def test_get_all_staff_users_all_valid_single(session: Session):
         "employee",
         1,
         "Akil",
-        "Rameez"
+        "Rameez",
+        "25arameez110@collyers.ac.uk"
     )]
 
 def test_get_all_staff_users_all_valid_one_from_each_table(session: Session):
@@ -27,14 +28,16 @@ def test_get_all_staff_users_all_valid_one_from_each_table(session: Session):
             "staff",
             1,
             "Jamie",
-            "Allsop"
+            "Allsop",
+            "25jallsop110@collyers.ac.uk"
         ),
         (
             "support",
             "employee",
             1,
             "Akil",
-            "Rameez"
+            "Rameez",
+            "25arameez110@collyers.ac.uk"
         )
     ]
 
@@ -51,28 +54,32 @@ def test_get_all_staff_users_all_valid_multiple_from_each_table(session: Session
             "staff",
             1,
             "Jamie",
-            "Allsop"
+            "Allsop",
+            "25jallsop110@collyers.ac.uk"
         ),
         (
             "admin",
             "employee",
             2,
             "George",
-            "Cooke"
+            "Cooke",
+            "25cookeg899@collyers.ac.uk"
         ),
         (
             "support",
             "employee",
             1,
             "Akil",
-            "Rameez"
+            "Rameez",
+            "25arameez110@collyers.ac.uk"
         ),
         (
             "gate",
             "staff",
             2,
             "Samuel",
-            "Wickens"
+            "Wickens",
+            "25wickenss125@collyers.ac.uk"
         )
     ]
 

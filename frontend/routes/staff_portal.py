@@ -3,7 +3,8 @@ from datetime import datetime
 import logging
 
 from users import (
-    get_all_staff_users
+    get_all_staff_users,
+    get_representative_assigned_guests
 )
 
 from flights import (
@@ -78,4 +79,14 @@ def gate_and_check_flight_details_page(flight_id: int):
                            passengers=get_flight_passengers(flight_id, session["user_id"]),
                            user_type=session["user_type"],
                            flight_details=get_flight_details(flight_id, session["user_id"])
+    )
+
+# ! =============== SUPPORT PORTAL ===============
+@staff_portal.route("/support-all-guests", methods=["GET"])
+def support_all_guests_page():
+    if session["user_type"] != "support":
+        return redirect("/login")
+
+    return render_template("support-guest-list.html",
+                           guests=get_representative_assigned_guests(session["user_id"])
     )

@@ -43,7 +43,8 @@ def test_get_flight_details_all_valid(session: Session):
 
     details = get_flight_details(session, 1, 1)
 
-    assert details["totalPassengers"] == 30
+    assert details["totalPassengers"] == 1
+    assert details["capacity"] == 30
     assert details["checked"] == 1
     assert details["boarded"] == 1
     assert details["status"] == "scheduled"
