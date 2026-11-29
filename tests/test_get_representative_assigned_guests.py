@@ -24,7 +24,8 @@ def test_get_representative_assigned_guests_all_valid_one_no_flights(session: Se
         1,
         "George",
         "Cooke",
-        None
+        None,
+        "-"
     )]
 
 def test_get_representative_assigned_guests_all_valid_multiple_no_flights(session: Session):
@@ -39,13 +40,15 @@ def test_get_representative_assigned_guests_all_valid_multiple_no_flights(sessio
             2,
             "Jamie",
             "Allsop",
-            None
+            None,
+            "-"
         ),
         (
             1,
             "George",
             "Cooke",
-            None
+            None,
+            "-"
         )
     ]
 
@@ -65,7 +68,8 @@ def test_get_representative_assigned_guests_all_valid_one_with_flight(session: S
         1,
         "George",
         "Cooke",
-        date.today() + timedelta(days=1)
+        datetime.combine(date.today() + timedelta(days=1), time(11, 30)),
+        "30.11.2026 - 11:30"
     )]
 
 
