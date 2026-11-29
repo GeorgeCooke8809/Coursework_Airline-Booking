@@ -1,0 +1,32 @@
+{% extends 'base-employee.html' %}
+
+{% block scripts %}
+{% endblock %}
+
+{% block content %}
+
+<div id="support-guest-list-layout">
+    <input id="admin-user-search-bar" class="search-bar" type="search" placeholder="Search"> <!-- TODO: Fix id -->
+
+    <div id="admin-users-list-container">
+        {% if guests == []%}
+        <label class="no-records-label">There are currently no guests assigned to you.</label>
+        {% endif %}
+
+        {% for guest in guests %}
+        <div class="admin-user-item">
+            <!-- TODO: Styling makes resize boxes based on how long first name is in list all staff users in admin portal -->
+            <label>{{ guest[0] }}</label>
+            <label>{{ guest[1] }} {{ guest[2] }}</label>
+            <label>{{ guest[4] }}</label>
+
+            <a class="link-button-dark" href="/employee/support-guest-details/{{ guest[0] }}">Select</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block modals %}
+{% endblock %}

@@ -467,7 +467,8 @@ def get_representative_assigned_guests(Session: Session, representative_id: int)
                 <guest_id>: int,
                 <guest_first_name>: str,
                 <guest_last_name>: str,
-                <guest_next_flight>: datetime
+                <guest_next_flight>: datetime,
+                <guest_next_flight_readable>: str
             )
         ]
 
@@ -507,15 +508,19 @@ def get_representative_assigned_guests(Session: Session, representative_id: int)
 
         if next_booking == None:
             next_flight_date = None
+            next_flight_readable = "-"
         else:
-            next_flight_date = next_booking.flight.scheduled_departure_datetime_utc.date()
+            next_flight_date = next_booking.flight.scheduled_departure_datetime_utc
+            next_flight_readable = next_flight_date.strftime("%d.%m.%Y - %H:%M")
+
 
         to_return.append(
             (
                 guest.guest_id,
                 guest.first_name,
                 guest.last_name,
-                next_flight_date
+                next_flight_date,
+                next_flight_readable
             )
         )
 

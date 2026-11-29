@@ -905,3 +905,12 @@ button {
     margin: 10px 0px;
     box-sizing: border-box;
 }
+
+/* Support All Guests Page */
+#support-guest-list-layout {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 91px);
+    padding: 10px 0px;
+    box-sizing: border-box;
+}
