@@ -22,7 +22,7 @@ def test_get_one_off_flight_all_valid(session: Session):
 
     result = get_airport_flights(session, "EGLL")
 
-    assert result[0][1:] == (
+    assert result[0][2:] == (
         "KJFK",
         "John F. Kennedy International Airport",
         datetime_occurs_on_one.time().strftime("%H:%M"),
@@ -30,7 +30,7 @@ def test_get_one_off_flight_all_valid(session: Session):
         datetime_occurs_on_one - timedelta(minutes=90)
     )
 
-    assert result[1][1:] == (
+    assert result[1][2:] == (
         "KJFK",
         "John F. Kennedy International Airport",
         datetime_occurs_on_two.time().strftime("%H:%M"),

@@ -10,7 +10,7 @@ def test_check_login_details_correct_guest(session: Session):
     add_airline_employee(session, "Akil", "Rameez", "25arameez110@collyers.ac.uk", "07801 447084", "Password123*", "support")
     add_guest(session, "George", "Cooke", "25cookeg899@collyers.ac.uk", "07802 447086", "password123*")
 
-    assert check_login_details(session, "25cookeg899@collyers.ac.uk", "password123*") == {"id": 1, "type": "guest"}
+    assert check_login_details(session, "25cookeg899@collyers.ac.uk", "password123*") == {"id": 1, "table": "guest", "user_type": "guest"}
 
 def test_check_login_details_incorrect_guest(session: Session):
     add_airline_employee(session, "Akil", "Rameez", "25arameez110@collyers.ac.uk", "07801 447084", "Password123*", "support")
@@ -21,7 +21,7 @@ def test_check_login_details_incorrect_guest(session: Session):
 def test_check_login_details_correct_airline(session: Session):
     add_airline_employee(session, "Akil", "Rameez", "25arameez110@collyers.ac.uk", "07801 447084", "Password123*", "support")
 
-    assert check_login_details(session, "25arameez110@collyers.ac.uk", "Password123*") == {"id": 1, "type": "airline"}
+    assert check_login_details(session, "25arameez110@collyers.ac.uk", "Password123*") == {"id": 1, "table": "airline", "user_type": "support"}
 
 def test_check_login_details_incorrect_airline(session: Session):
     add_airline_employee(session, "Akil", "Rameez", "25arameez110@collyers.ac.uk", "07801 447084", "Password123*", "support")
@@ -31,7 +31,7 @@ def test_check_login_details_incorrect_airline(session: Session):
 def test_check_login_details_correct_airport(session: Session):
     add_airport_staff(session, "Jamie", "Allsop", "25jallsop110@collyers.ac.uk", "password123*", "check-in", "EGLL")
 
-    assert check_login_details(session, "25jallsop110@collyers.ac.uk", "password123*") == {"id": 1, "type": "airport"}
+    assert check_login_details(session, "25jallsop110@collyers.ac.uk", "password123*") == {"id": 1, "table": "airport", "user_type": "check-in"}
 
 def test_check_login_details_incorrect_airport(session: Session):
     add_airport_staff(session, "Jamie", "Allsop", "25jallsop110@collyers.ac.uk", "password123*", "check-in", "EGLL")

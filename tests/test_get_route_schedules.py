@@ -64,32 +64,32 @@ def test_get_route_schedules_all_valid(session: Session):
         "past": [
             (
                 1,
-                "daily",
+                "Daily",
                 1,
-                None,
+                "-",
                 time(11, 30, 0)
             ),
             (
                 2,
-                "daily",
+                "Daily",
                 1,
-                None,
+                "-",
                 time(11, 30, 0)
             )
         ],
         "present": [
             (
                 4,
-                "daily",
+                "Daily",
                 1,
-                None,
+                "-",
                 time(11, 30, 0)
             ),
             (
                 3,
-                "daily",
+                "Daily",
                 1,
-                None,
+                "-",
                 time(11, 30, 0)
             )
         ],

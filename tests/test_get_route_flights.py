@@ -31,8 +31,8 @@ def test_get_route_flights_all_valid_one_in_each_no_bookings(session: Session):
     add_new_flight(session, 1, datetime_occurs_on.replace(tzinfo=UTC))
 
     assert get_route_flights(session, 1) == {
-        "past": [(1, past_departure, 30, 0, "departed")],
-        "future": [(2, datetime_occurs_on, 30, 0, "scheduled")]
+        "past": [(1, past_departure, past_departure.strftime("%d/%m/%Y, %H:%M"), 30, 0, "Departed")],
+        "future": [(2, datetime_occurs_on, datetime_occurs_on.strftime("%d/%m/%Y, %H:%M"), 30, 0, "Scheduled")]
     }
 
 def test_get_route_flights_all_valid_multiple_in_each_no_bookings(session: Session):
@@ -55,8 +55,8 @@ def test_get_route_flights_all_valid_multiple_in_each_no_bookings(session: Sessi
     add_new_flight(session, 1, datetime_occurs_on.replace(tzinfo=UTC) + timedelta(days=3))
 
     assert get_route_flights(session, 1) == {
-        "past": [(1, past_departure, 30, 0, "departed"), (2, past_departure + timedelta(days=1), 30, 0, "cancelled")],
-        "future": [(3, datetime_occurs_on, 30, 0, "scheduled"), (4, datetime_occurs_on + timedelta(days=3), 30, 0, "scheduled")]
+        "past": [(1, past_departure, past_departure.strftime("%d/%m/%Y, %H:%M"), 30, 0, "Departed"), (2, past_departure + timedelta(days=1), (past_departure + timedelta(days=1)).strftime("%d/%m/%Y, %H:%M"), 30, 0, "CANCELLED")],
+        "future": [(3, datetime_occurs_on, datetime_occurs_on.strftime("%d/%m/%Y, %H:%M"), 30, 0, "Scheduled"), (4, datetime_occurs_on + timedelta(days=3), (datetime_occurs_on + timedelta(days=3)).strftime("%d/%m/%Y, %H:%M"), 30, 0, "Scheduled")]
     }
 
 def test_get_route_flights_all_valid_empty(session: Session):
@@ -83,7 +83,7 @@ def test_get_route_flights_all_valid_passengers(session: Session):
 
     assert get_route_flights(session, 1) == {
         "past": [],
-        "future": [(1, datetime_occurs_on, 30, 1, "scheduled")]
+        "future": [(1, datetime_occurs_on, datetime_occurs_on.strftime("%d/%m/%Y, %H:%M"), 30, 1, "Scheduled")]
     }
 
 def test_get_route_flights_invalid_route_does_not_exit(session: Session):
