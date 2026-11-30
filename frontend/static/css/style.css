@@ -917,8 +917,14 @@ button {
 
 /* Support Guest Details Page */
 #support-specific-guest-layout {
+    display: flex;
+    flex-direction: column;
     margin-top: 10px;
-    height: calc(100vh - 95px);
+    height: calc(100vh - 107px);
+}
+
+#top-row-columns {
+    gap: 10px;
 }
 
 
@@ -933,4 +939,8 @@ button {
 
 .guest_details_container input {
     margin: 2px 0px;
+}
+
+.guest_details_container div {
+    gap: 10px;
 }

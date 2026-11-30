@@ -8,7 +8,7 @@
 
 <div id="support-specific-guest-layout">
 
-    <div class="columns">
+    <div class="columns" id="top-row-columns">
         <div class="column">
             <form class="guest_details_container" onsubmit="editGuestDetails('{{ guest_id }}')">
                 <!-- ! Can be reused in guest profile page -->
@@ -16,37 +16,38 @@
                     <div class="column">
                         <label>
                             First Name:
-                            <input type="text" value="{{ details['firstName'] }}">
+                            <input type="text" value="{{ details['firstName'] }}" id="guest-details-first-name">
                         </label>
                     </div>
                     <div class="column">
                         <label>
                             Last Name:
-                            <input type="text" value="{{ details['lastName'] }}">
+                            <input type="text" value="{{ details['lastName'] }}" id="guest-details-last-name">
                         </label>
                     </div>
                 </div>
 
                 <label>
                     Email:
-                    <input type="email" value="{{ details['email'] }}">
+                    <input type="email" value="{{ details['email'] }}" id="guest-details-email">
                 </label><br>
 
                 <label>
                     Phone:
-                    <input type="text" value="{{ details['phone'] }}">
+                    <input type="text" value="{{ details['phone'] }}" id="guest-details-phone">
                 </label><br>
 
                 <label>
                     Password:
                     <input type="text" value="{{ details['password'] }}">
                 </label><br>
-                <input type="submit" value="Edit Personal Details">
+                <input type="submit" value="Edit Personal Details" id="guest-details-password">
             </form>
         </div>
 
-        <div class="column">
-            <input type="search"><!-- TODO: Add search functionality in support specific companion -->
+        <div class="column"> <!-- TODO: Make fill full width -->
+            <input class="search-bar" type="search" placeholder="Search">
+            <!-- TODO: Add search functionality in support specific companion -->
             <button onclick="toggleModal('#new-companion-modal')">Add Companion</button>
 
             <div id="admin-users-list-container">
@@ -71,20 +72,24 @@
 
 
     <div id="admin-users-list-container">
-        {% if guests == []%}
-        <label class="no-records-label">There are currently no guests assigned to you.</label>
+        {% if bookings["past"] == [] and bookings["future"] == []%}
+        <label class="no-records-label">The guest has not made any bookings.</label>
         {% endif %}
 
-        {% for guest in guests %}
+        {% for flight in bookings["future"] %}
         <div class="admin-user-item">
             <!-- TODO: Styling makes resize boxes based on how long first name is in list all staff users in admin portal -->
-            <label>{{ guest[0] }}</label>
-            <label>{{ guest[1] }} {{ guest[2] }}</label>
-            <label>{{ guest[4] }}</label>
+            <label>{{ flight[1] }} - {{ flight[5] }}</label>
+            <label>{{ flight[4] }}</label>
 
-            <a class="link-button-dark" href="/employee/support-guest-details/{{ guest[0] }}">Select</a>
+            <div>
+                <button>Manage</button> <!-- TODO: Add functionality to manage booking button -->
+                <button>Cancel Booking</button> <!-- TODO: Add functionality to cancel booking button -->
+            </div>
         </div>
         {% endfor %}
+
+        <!-- TODO: Show past bookings -->
     </div>
 </div>
 

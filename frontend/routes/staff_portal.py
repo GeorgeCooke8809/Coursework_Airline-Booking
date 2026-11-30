@@ -104,7 +104,7 @@ def support_specific_guest(guest_id: int):
         return redirect("/")
 
     return render_template("support-specific-guest.html",
-                           guest_id=guest_id,
+                            guest_id=guest_id,
                             details=get_guest_details(guest_id, "support"),
                             companions=get_all_guest_companions(guest_id),
                             bookings=get_all_guest_bookings(guest_id)
