@@ -4,7 +4,14 @@ import logging
 
 from users import (
     get_all_staff_users,
-    get_representative_assigned_guests
+    get_representative_assigned_guests,
+    get_guest_support_representative,
+    get_guest_details,
+    get_all_guest_companions,
+)
+
+from bookings import (
+    get_all_guest_bookings
 )
 
 from flights import (
@@ -89,4 +96,15 @@ def support_all_guests_page():
 
     return render_template("support-guest-list.html",
                            guests=get_representative_assigned_guests(session["user_id"])
+    )
+
+@staff_portal.route("/support-guest-details/<guest_id>", methods=["GET"])
+def support_specific_guest(guest_id: int):
+    if session["user_type"] != "support" or session["user_id"] != get_guest_support_representative(guest_id)["id"]:
+        return redirect("/")
+
+    return render_template("support-specific-guest.html",
+                            details=get_guest_details(guest_id),
+                            companions=get_all_guest_companions(guest_id),
+                            bookings=get_all_guest_bookings(guest_id)
     )
