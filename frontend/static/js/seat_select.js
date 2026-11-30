@@ -118,6 +118,7 @@ async function newCompanion() { // Sends a create companion call to the API then
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+            "guestID": null,
             "passport_name": name,
             "passport_expiry": pass_exp,
             "passport_number": pass_no,

@@ -1,0 +1,156 @@
+{% extends 'base-employee.html' %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/support-specific-guest.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+
+<div id="support-specific-guest-layout">
+
+    <div class="columns" id="top-row-columns">
+        <div class="column">
+            <form class="guest_details_container" onsubmit="editGuestDetails('{{ guest_id }}')">
+                <!-- ! Can be reused in guest profile page -->
+                <div class="columns">
+                    <div class="column">
+                        <label>
+                            First Name:
+                            <input type="text" value="{{ details['firstName'] }}" id="guest-details-first-name">
+                        </label>
+                    </div>
+                    <div class="column">
+                        <label>
+                            Last Name:
+                            <input type="text" value="{{ details['lastName'] }}" id="guest-details-last-name">
+                        </label>
+                    </div>
+                </div>
+
+                <label>
+                    Email:
+                    <input type="email" value="{{ details['email'] }}" id="guest-details-email">
+                </label><br>
+
+                <label>
+                    Phone:
+                    <input type="text" value="{{ details['phone'] }}" id="guest-details-phone">
+                </label><br>
+
+                <label>
+                    Password:
+                    <input type="text" value="{{ details['password'] }}">
+                </label><br>
+                <input type="submit" value="Edit Personal Details" id="guest-details-password">
+            </form>
+        </div>
+
+        <div class="column"> <!-- TODO: Make fill full width -->
+            <input class="search-bar" type="search" placeholder="Search">
+            <!-- TODO: Add search functionality in support specific companion -->
+            <button onclick="toggleModal('#new-companion-modal')">Add Companion</button>
+
+            <div id="admin-users-list-container">
+                {% if companions == []%}
+                <label class="no-records-label">Guest has no companions created.</label>
+                {% endif %}
+
+                {% for companion in companions %}
+                <div class="admin-user-item">
+                    <!-- TODO: Styling makes resize boxes based on how long first name is in list all staff users in admin portal -->
+                    <label>{{ companion[1] }}</label>
+                    <label>DOB: {{ companion[2] }}</label>
+                    <label>Expiry: {{ companion[3] }}</label>
+
+                    <button>Manage</button> <!-- TODO: Manage button does not work in add companion -->
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="admin-users-list-container">
+        {% if bookings["past"] == [] and bookings["future"] == []%}
+        <label class="no-records-label">The guest has not made any bookings.</label>
+        {% endif %}
+
+        {% for flight in bookings["future"] %}
+        <div class="admin-user-item">
+            <!-- TODO: Styling makes resize boxes based on how long first name is in list all staff users in admin portal -->
+            <label>{{ flight[1] }} - {{ flight[5] }}</label>
+            <label>{{ flight[4] }}</label>
+
+            <div>
+                <button>Manage</button> <!-- TODO: Add functionality to manage booking button -->
+                <button>Cancel Booking</button> <!-- TODO: Add functionality to cancel booking button -->
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- TODO: Show past bookings -->
+    </div>
+</div>
+
+{% endblock %}
+
+{% block modals %}
+<div class="modal-centred" id="new-companion-modal">
+    <button onclick="toggleModal('#new-companion-modal')" class="modal-close-button">
+        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#000000">
+            <path
+                d="m256-168-88-88 224-224-224-224 88-88 224 224 224-224 88 88-224 224 224 224-88 88-224-224-224 224Z" />
+        </svg>
+    </button>
+
+    <form onsubmit="newCompanion('{{ guest_id }}')">
+        <div class="columns">
+            <div class="column">
+                <label>
+                    Passport Name<br>
+                    <input type="text" id="add-companion-passport-name" required>
+                </label>
+
+                <label>
+                    Passport Number<br>
+                    <input type="text" id="add-companion-passport-number" required>
+                </label>
+
+                <label>
+                    Nationality Code (On Passport)<br>
+                    <input type="text" id="add-companion-passport-nationality" required>
+                </label>
+
+                <label>
+                    Passport Authority<br>
+                    <input type="text" id="add-companion-passport-authority" required>
+                </label>
+            </div>
+
+            <div class="column">
+                <label>
+                    Passport Expiry<br>
+                    <input type="date" id="add-companion-passport-expiry" required>
+                </label>
+
+                <label>
+                    Date of Birth<br>
+                    <input type="date" id="add-companion-passport-dob" required>
+                </label>
+
+                <label>
+                    Passport Sex<br>
+                    <select id="add-companion-passport-sex" required>
+                        <option value="X">X</option>
+                        <option value="M" selected>M</option>
+                        <option value="F">F</option>
+                    </select>
+                </label>
+
+                <input type="submit" value="Add Companion" required>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

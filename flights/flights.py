@@ -587,11 +587,19 @@ def search_for_flight(Session: Session, departure_airport: str, arrival_airport:
 
     service_ids = [service.service_id for service in route.services]
 
+    if departure_date != date.today():
+        departure_datetime_early = datetime.combine(departure_date, time(0, 0))
+        departure_datetime_late = datetime.combine(departure_date, time(23, 59, 59, 999))
+    else:
+        departure_datetime_early = datetime.now()
+        departure_datetime_late = datetime.combine(departure_date, time(23, 59, 59, 999))
+
     flights = (
         Session.query(Flight)
         .filter(Flight.service_id.in_(service_ids))
-        .filter(Flight.scheduled_departure_datetime_utc >= datetime.combine(departure_date, time(0, 0))) # Done because you cannot compare date and datetime
-        .filter(Flight.scheduled_departure_datetime_utc <= datetime.combine(departure_date, time(23, 59, 59, 999)))
+        .filter(Flight.scheduled_departure_datetime_utc >= departure_datetime_early) # Done because you cannot compare date and datetime
+        .filter(Flight.scheduled_departure_datetime_utc <= departure_datetime_late)
+        .filter(Flight.status == "scheduled")
         .order_by(Flight.scheduled_departure_datetime_utc)
     ).all()
 
