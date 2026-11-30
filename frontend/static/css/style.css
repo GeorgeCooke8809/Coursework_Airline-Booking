@@ -914,3 +914,23 @@ button {
     padding: 10px 0px;
     box-sizing: border-box;
 }
+
+/* Support Guest Details Page */
+#support-specific-guest-layout {
+    margin-top: 10px;
+    height: calc(100vh - 95px);
+}
+
+
+.guest_details_container {
+    border-style: solid;
+    border-radius: var(--standard-border-radius);
+    border-width: 2px;
+    border-color: black;
+
+    padding: 10px;
+}
+
+.guest_details_container input {
+    margin: 2px 0px;
+}

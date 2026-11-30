@@ -490,6 +490,18 @@ def api_create_companion():
 
     LOGGER.debug(f"{request_dict = }")
 
+    if request_dict["guestID"] == None:
+        if session["user_type"] != "guest": # Shouldn't appear if JS is done properly (hopefully)
+            LOGGER.error("Create companion has no valid guest ID")
+            return jsonify({
+                "code": 403,
+                "message": "Create companion has no valid guest ID"
+            })
+        
+        guest_id = session["user_id"]
+    else:
+        guest_id = request_dict["guestID"]
+
     # * Validation
     if len(request_dict["passport_name"]) > 38 or request_dict["passport_name"] == "":
         return jsonify({
@@ -541,7 +553,7 @@ def api_create_companion():
 
     try:
         new_companion_id = add_companion(
-            session["user_id"],
+            guest_id,
             request_dict["passport_name"],
             passport_expiry,
             request_dict["passport_number"],
