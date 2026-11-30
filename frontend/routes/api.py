@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, request, session
 from datetime import datetime, date, time, UTC
 import logging
+import re
 
 from utils import (
     check_email_already_in_use,
@@ -19,7 +20,9 @@ from users import (
     get_all_staff_users,
     check_login_details,
     add_companion,
-    get_companion_details
+    get_companion_details,
+    edit_guest,
+    get_guest_support_representative
 )
 from flights import (
     create_route,
@@ -661,6 +664,76 @@ def api_mark_arrived():
 
     try:
         change_booking_seat_status(flight_id, "checked")
+    except:
+        return jsonify({
+            "code": 500,
+            "message": "Something went wrong, please try again later or contact support."
+        })
+
+    return jsonify({
+        "code": 200,
+        "message": ""
+    })
+
+# Support Guest Details Page
+@api.route("/edit-guest-details", methods=["POST"])
+def api_edit_guest_details():
+    request_json = request.get_json()
+
+    if session["user_type"] != "support" or get_guest_support_representative(request_json["guestID"])["id"] != session["user_id"]:
+        return jsonify({
+            "code": 401,
+            "message": "You are not authorized for this action"
+        })
+
+    if len(request_json["first_name"]) > 34 or request_json["first_name"] == "":
+        return jsonify({
+            "code": 403,
+            "message": "First name must be between 1 and 34 characters long."
+        })
+
+    if len(request_json["last_name"]) > 34:
+        return jsonify({
+            "code": 403,
+            "message": "Last name cannot be greater than 34 characters long."
+        })
+
+    pattern = re.compile(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)")
+    if pattern.match(request_json["email"]) == None or len(request_json["email"]) > 124:
+        return jsonify({
+            "code": 403,
+            "message": "Email must be of correct format and no more than 124 characters long."
+        })
+
+    phone = request_json["phone"].replace(" ", "") # Remove any spaces added to phone number
+        
+    if not phone.isnumeric():
+        return jsonify({
+            "code": 403,
+            "message": "Phone must be exclusively numbers."
+        })
+    
+    if len(phone) > 14:
+        return jsonify({
+            "code": 403,
+            "message": "Phone cannot be greater than 14 characters."
+        })
+
+    if request_json["password"] == "":
+        return jsonify({
+            "code": 403,
+            "message": "Password cannot be empty."
+        })
+
+    try:
+        edit_guest(request_json["guestID"],
+                   session["user_id"],
+                   request_json["first_name"],
+                   request_json["last_name"],
+                   request_json["email"],
+                   request_json["phone"],
+                   request_json["password"]
+        )
     except:
         return jsonify({
             "code": 500,
