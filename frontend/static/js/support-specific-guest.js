@@ -7,10 +7,32 @@ async function editGuestDetails(guest_id) {
     let phone = document.querySelector("#guest-details-phone").value
     let password = document.querySelector("#guest-details-password").value
 
-    console.log("INOP - editGuestDetails")
+    response = await fetch("/api/edit-guest-details", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            "guestID": guest_id,
+            "first_name": first_name,
+            "last_name": last_name,
+            "email": email,
+            "phone": phone,
+            "password": password
+        })
+    })
+
+    response_json = await response.json()
+
+    console.log(response_json)
+
+    if (response_json.code == 200) {
+        window.location.reload()
+    } else {
+        console.log("Information incorrect, flashing error")
+        flashMessage(response_json.message)
+    }
 }
 
-async function newCompanion(guest_id) { // Used in seat selection and support specific guest - Sends a create companion call to the API then adds companion to available companion list without refreshing page
+async function newCompanion(guest_id) { //nSends a create companion call to the API then adds companion to available companion list without refreshing page - different from the one in the seat page because it redirects to different page and attaches guest_id // ? Could probably merge these into one standard function
     event.preventDefault()
 
     let name = document.querySelector("#add-companion-passport-name").value
@@ -20,8 +42,6 @@ async function newCompanion(guest_id) { // Used in seat selection and support sp
     let pass_exp = document.querySelector("#add-companion-passport-expiry").value
     let dob = document.querySelector("#add-companion-passport-dob").value
     let pass_sex = document.querySelector("#add-companion-passport-sex").value
-
-    console.log(`INOP new companion ${name} ${pass_no} ${nationality} ${authority} ${pass_exp} ${dob} ${pass_sex}`)
 
     response = await fetch("/api/create-companion", {
         method: "POST",
