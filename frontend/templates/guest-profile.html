@@ -1,6 +1,7 @@
 {% extends 'base-guest.html' %}
 
 {% block scripts %}
+<script defer src="{{ url_for('static', filename='js/guest-profile-page.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -24,6 +25,39 @@
 
                 <a href="/logout" class="guest-profile-log-out">Sign Out</a>
             </div>
+        </div>
+        <div class="column">
+            <form class="guest_details_container" onsubmit="editGuestDetails('{{ guest_id }}')">
+                <!-- ! Can be reused in guest profile page -->
+                <div class="columns">
+                    <div class="column">
+                        <label>
+                            First Name:
+                            <input type="text" value="{{ guest_details['firstName'] }}" id="guest-details-first-name">
+                        </label>
+                    </div>
+                    <div class="column">
+                        <label>
+                            Last Name:
+                            <input type="text" value="{{ guest_details['lastName'] }}" id="guest-details-last-name">
+                        </label>
+                    </div>
+                </div>
+
+                <label>
+                    Email:
+                    <input type="email" value="{{ guest_details['email'] }}" id="guest-details-email">
+                </label><br>
+
+                <label>
+                    Phone:
+                    <input type="text" value="{{ guest_details['phone'] }}" id="guest-details-phone">
+                </label><br>
+                <input type="submit" value="Edit Personal Details" id="guest-details-password">
+            </form>
+
+            <h3>TODO: Add upcoming flights section</h3>
+            <!-- TODO: Add upcoming flights section to guest profile page -->
         </div>
     </div>
 </div>
