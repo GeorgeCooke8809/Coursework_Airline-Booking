@@ -1,0 +1,30 @@
+{% extends 'base-guest.html' %}
+
+{% block scripts %}
+{% endblock %}
+
+{% block content %}
+<div id="guest-profile-layout">
+    <div class="columns">
+        <div class="guest-profile-menu">
+            <div class="menu-separator">
+                <h2>{{ guest_details["firstName"] }} {{ guest_details["lastName"] }}</h2>
+                <ul>
+                    <li><a href="." class="guest-profile-menu-link-current">Your Profile</a></li> <!-- * Current -->
+                    <li><a href="/guest-profile-bookings">Your Bookings</a></li>
+                    <li><a href="/guest-profile-companions">Your Companions</a></li>
+                </ul>
+            </div>
+
+            <div class="menu-separator">
+                <div id="support-card">
+                    <h4>Your Customer Support Rep</h4>
+                    <label>{{ support_details["firstName"] }} - {{ support_details["phoneNo"] }}</label>
+                </div>
+
+                <a href="/logout" class="guest-profile-log-out">Sign Out</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

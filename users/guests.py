@@ -94,6 +94,8 @@ def get_guest_details(Session: Session, guest_id: int, caller_type: str) -> dict
 
     if caller_type in ["admin", "support"]:
         to_return.update({"password": guest.password})
+
+    LOGGER.debug(f"{to_return = }")
     
     return to_return
 

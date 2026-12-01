@@ -19,7 +19,9 @@ from bookings import (
 
 from users import (
     get_guest_favourite_companion,
-    get_all_guest_companions
+    get_all_guest_companions,
+    get_guest_details,
+    get_guest_support_representative
 )
 
 LOGGER = logging.getLogger(__name__)
@@ -86,3 +88,50 @@ def pay_for_booking(booking_id: int):
                             bookingID=booking_id,
                             price=price
     )
+
+# !=============== Profile ===============
+@guest_portal.route("/guest-profile", methods=["GET"])
+def guest_profile_page():
+    if "user_type" not in session:
+        return redirect("/login")
+
+    if session["user_type"] == "admin":
+        return redirect("/employee/admin")
+
+    if session["user_type"] == "operations":
+        return redirect("/employee/operations")
+
+    if session["user_type"] == "support":
+        return redirect("/employee/support-all-guests")
+
+    if session["user_type"] in ["check-in", "gate"]:
+        return redirect("/employee/gate-check-flights")
+
+    if session["user_type"] != "guest":
+        return redirect("/login")
+
+
+    return render_template("guest-profile.html",
+                           guest_details=get_guest_details(session["user_id"], "guest"),
+                           support_details=get_guest_support_representative(session["user_id"])
+    )
+
+@guest_portal.route("/guest-profile-bookings", methods=["GET"])
+def guest_profile_bookings_page():
+    if "user_type" not in session or session["user_type"] != "guest":
+        return redirect("/login")
+
+    return render_template("guest-profile-bookings.html",
+                           guest_details=get_guest_details(session["user_id"], "guest"),
+                           support_details=get_guest_support_representative(session["user_id"])
+        )
+
+@guest_portal.route("/guest-profile-companions", methods=["GET"])
+def guest_profile_companions_page():
+    if "user_type" not in session or session["user_type"] != "guest":
+        return redirect("/login")
+
+    return render_template("guest-profile-companions.html",
+                           guest_details=get_guest_details(session["user_id"], "guest"),
+                           support_details=get_guest_support_representative(session["user_id"])
+        )

@@ -676,7 +676,7 @@ def api_mark_arrived():
     })
 
 # Support Guest Details Page
-@api.route("/edit-guest-details", methods=["POST"])
+@api.route("/edit-guest-details", methods=["POST"]) # TODO: Cannot update unless changing email as is already in database
 def api_edit_guest_details():
     request_json = request.get_json()
 
