@@ -1,6 +1,6 @@
 from models.base import with_session
 from sqlalchemy.orm import Session
-from sqlalchemy import literal
+from sqlalchemy import literal, func
 
 from models import Guest, AirlineEmployee, AirportStaff
 
@@ -38,7 +38,7 @@ def check_login_details(Session: Session, email: str, password: str) -> dict | N
     for table, primary, secondary, table_name in models:
         user = (
             Session.query(primary, secondary)
-            .filter(table.email == email)
+            .filter(func.upper(table.email) == func.upper(email))
             .filter(table.password == password)
         ).first()
 
