@@ -1,0 +1,59 @@
+{% extends 'base-guest.html' %}
+
+{% block scripts %}
+{% endblock %}
+
+{% block content %}
+<div id="guest-profile-layout">
+    <div class="columns">
+        <div class="guest-profile-menu">
+            <div class="menu-separator">
+                <h2>{{ guest_details["firstName"] }} {{ guest_details["lastName"] }}</h2>
+                <ul>
+                    <li><a href="/guest-profile">Your Profile</a></li>
+                    <li><a href="/guest-profile-bookings" class="guest-profile-menu-link-current">Your Bookings</a></li>
+                    <li><a href="/guest-profile-companions">Your Companions</a></li>
+                </ul>
+            </div>
+
+            <div class="menu-separator">
+                <div id="support-card">
+                    <h4>Your Customer Support Rep</h4>
+                    <label>{{ support_details["firstName"] }} - {{ support_details["phoneNo"] }}</label>
+                </div>
+
+                <a href="/logout" class="guest-profile-log-out">Sign Out</a>
+            </div>
+        </div>
+
+        <div class="column" id="profile-booking-details-right-side">
+            <h2>{{ booking_details["departureName"] }} to {{ booking_details["arrivalName"] }}</h2>
+            <div class="columns" id="booking-details-top-info-container">
+                <div class="column">
+                    <label>Departure Date: {{ booking_details["departureDatetimeLocal"].strftime("%d.%m.%Y") }}</label>
+                    <label>
+                        Departure Time (Local): {{ booking_details["departureDatetimeLocal"].strftime("%H:%M")}}
+                    </label>
+
+                    <label>
+                        Flight Duration:
+                        {{ booking_details["flightDuration"].seconds // 3600 }}:{{
+                        (booking_details["flightDuration"].seconds % 3600) // 60 }}
+                    </label>
+                </div>
+
+                <div class="column">
+                    <button>
+                        Print Boarding Pass
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px"
+                            fill="#000000">
+                            <path
+                                d="M32.4,17.06V10.77H15.6v6.29H14.06V9.23H33.94v7.83H32.4ZM8.69,18.6q0,0 0.62,0t1.53,0H37.16q0.91,0 1.53,0t0.62,0H33.94H14.06H8.69Zm26.97,4.87q0.73,0 1.26-0.53t0.53-1.24t-0.53-1.24t-1.24-0.53q-0.75,0-1.26,0.53T33.91,21.7t0.51,1.24t1.24,0.53Zm-3.26,15V28.63H15.6v9.83H32.4ZM33.94,40H14.06V31.62H7.15V20.71q0-1.52 1.06-2.58t2.62-1.06H37.16q1.57,0 2.63,1.06t1.06,2.58V31.62H33.94V40Zm5.37-9.92V20.7q0-0.87-0.62-1.49T37.16,18.6H10.84q-0.91,0-1.53,0.62T8.69,20.71v9.38h5.37V27.09H33.94v2.99h5.37Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

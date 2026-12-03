@@ -128,6 +128,19 @@ def guest_profile_bookings_page():
                            bookings=get_all_guest_bookings(session["user_id"]) # TODO: Could be nice to have an option to reverse the order
         )
 
+@guest_portal.route("/guest-profile-booking-details/<booking_id>", methods=["GET"])
+def guest_profile_booking_details_page(booking_id: int):
+    if "user_type" not in session or session["user_type"] != "guest":
+        return redirect("/login")
+
+    # TODO: Add validation for checking booking ownership
+
+    return render_template("guest-profile-booking-details.html",
+                           guest_details=get_guest_details(session["user_id"], "guest"),
+                           support_details=get_guest_support_representative(session["user_id"]),
+                           booking_details=get_booking_details(booking_id)
+        )
+
 @guest_portal.route("/guest-profile-companions", methods=["GET"])
 def guest_profile_companions_page():
     if "user_type" not in session or session["user_type"] != "guest":

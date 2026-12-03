@@ -1116,3 +1116,16 @@ a.guest-profile-log-out:hover {
 .profile-companion-card label {
     margin-right: 10px;
 }
+
+/* Guest Profile Booking Details Page */
+#booking-details-top-info-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+#profile-booking-details-right-side {
+    /* Can be merged with #profile-companions-right-side */
+    width: 100%;
+    padding-right: 20px;
+    padding-top: 20px;
+}
