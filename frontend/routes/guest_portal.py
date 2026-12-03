@@ -135,5 +135,6 @@ def guest_profile_companions_page():
 
     return render_template("guest-profile-companions.html",
                            guest_details=get_guest_details(session["user_id"], "guest"),
-                           support_details=get_guest_support_representative(session["user_id"])
+                           support_details=get_guest_support_representative(session["user_id"]),
+                           companions=get_all_guest_companions(session["user_id"])
         )

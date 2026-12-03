@@ -27,8 +27,35 @@
             </div>
         </div>
 
-        <div class="column">
+        <div class="column" id="profile-companions-right-side">
             <button onclick="toggleModal('#new-companion-modal')">Create Companion</button>
+
+            <div id="companion-container">
+                {% for companion in companions %}
+                {% if companion[4] == "active" %}
+                <div class="columns profile-companion-card">
+                    <div class="rows">
+                        <h2>{{ companion[1] }}</h2>
+                        <div class="columns">
+                            <label>DOB: {{ companion[2].strftime("%d.%m.%Y") }}</label>
+                            <label>Expiry: {{ companion[3].strftime("%d.%m.%Y") }}</label>
+                        </div>
+                    </div>
+
+                    <div class="columns">
+                        {% if not companion[5] %}
+                        <button onclick="favouriteCompanion('{{ companion[0] }}')">Favourite</button>
+                        {% else %}
+                        <button>Current Favourite</button>
+                        {% endif %}
+
+                        <button class="general-remove-button"
+                            onclick="archiveCompanion('{{ companion[0] }}')">Delete/Archive</button>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
         </div>
     </div>
 </div>

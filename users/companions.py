@@ -254,6 +254,7 @@ def disable_companion(Session: Session, companion_id: int) -> None:
         LOGGER.error("Companion does not exist")
         raise ExistenceException
 
+    companion.favorite = False
     companion.status = "inactive"
 
 @with_session

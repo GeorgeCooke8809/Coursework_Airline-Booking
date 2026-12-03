@@ -9,8 +9,6 @@ async function newCompanion() { // Sends a create companion call to the API then
     let dob = document.querySelector("#add-companion-passport-dob").value
     let pass_sex = document.querySelector("#add-companion-passport-sex").value
 
-    console.log(`INOP new companion ${name} ${pass_no} ${nationality} ${authority} ${pass_exp} ${dob} ${pass_sex}`)
-
     response = await fetch("/api/create-companion", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -23,6 +21,50 @@ async function newCompanion() { // Sends a create companion call to the API then
             "nationality": nationality,
             "passport_sex": pass_sex,
             "passport_authority": authority
+        })
+    })
+
+    response_json = await response.json()
+
+    console.log(response_json)
+
+    if (response_json.code == 200) {
+        console.log("Information correct, reloading")
+        window.location.reload()
+    } else {
+        console.log("Information incorrect, flashing error")
+        flashMessage(response_json.message)
+    }
+}
+
+async function favouriteCompanion(companion_id) {
+    response = await fetch("/api/favourite-companion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            "companionID": Number(companion_id)
+        })
+    })
+
+    response_json = await response.json()
+
+    console.log(response_json)
+
+    if (response_json.code == 200) {
+        console.log("Information correct, reloading")
+        window.location.reload()
+    } else {
+        console.log("Information incorrect, flashing error")
+        flashMessage(response_json.message)
+    }
+}
+
+async function archiveCompanion(companion_id) {
+    response = await fetch("/api/archive-companion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            "companionID": Number(companion_id)
         })
     })
 
