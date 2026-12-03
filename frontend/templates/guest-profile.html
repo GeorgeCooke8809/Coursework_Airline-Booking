@@ -56,9 +56,39 @@
                 <input type="submit" value="Edit Personal Details" id="guest-details-password">
             </form>
 
+            <button onclick="toggleModal('#edit-password-modal')">Edit Password</button>
+
             <h3>TODO: Add upcoming flights section</h3>
             <!-- TODO: Add upcoming flights section to guest profile page -->
         </div>
     </div>
 </div>
+{% endblock %}
+
+
+{% block modals %}
+
+<div class="modal-centred" id="edit-password-modal">
+    <button onclick="toggleModal('#edit-password-modal')" class="modal-close-button">
+        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#000000">
+            <path
+                d="m256-168-88-88 224-224-224-224 88-88 224 224 224-224 88 88-224 224 224 224-88 88-224-224-224 224Z" />
+        </svg>
+    </button>
+
+    <form onsubmit="changePassword()">
+        <label>
+            New Password
+            <input type="password" id="password">
+        </label><br>
+
+        <label>
+            Confirm New Password
+            <input type="password" id="confirm-password">
+        </label><br>
+
+        <input type="submit" value="Update Password">
+    </form>
+</div>
+
 {% endblock %}

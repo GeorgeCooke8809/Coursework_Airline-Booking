@@ -24,7 +24,6 @@ def check_login_details(Session: Session, email: str, password: str) -> dict | N
         email (str): The email of the user to check against
         password (str): The password to check against
     """
-    # ? Switch to including admin, gate, check-in, ... ?
 
     LOGGER.info("Checking login details...")
     LOGGER.debug(f"{email = }")
