@@ -1,6 +1,7 @@
 {% extends 'base-guest.html' %}
 
 {% block scripts %}
+<script defer src="{{ url_for('static', filename='js/guest-profile-companions.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -25,6 +26,99 @@
                 <a href="/logout" class="guest-profile-log-out">Sign Out</a>
             </div>
         </div>
+
+        <div class="column" id="profile-companions-right-side">
+            <button onclick="toggleModal('#new-companion-modal')">Create Companion</button>
+
+            <div id="companion-container">
+                {% for companion in companions %}
+                {% if companion[4] == "active" %}
+                <div class="columns profile-companion-card">
+                    <div class="rows">
+                        <h2>{{ companion[1] }}</h2>
+                        <div class="columns">
+                            <label>DOB: {{ companion[2].strftime("%d.%m.%Y") }}</label>
+                            <label>Expiry: {{ companion[3].strftime("%d.%m.%Y") }}</label>
+                        </div>
+                    </div>
+
+                    <div class="columns">
+                        {% if not companion[5] %}
+                        <button onclick="favouriteCompanion('{{ companion[0] }}')">Favourite</button>
+                        {% else %}
+                        <button>Current Favourite</button>
+                        {% endif %}
+
+                        <button class="general-remove-button"
+                            onclick="archiveCompanion('{{ companion[0] }}')">Delete/Archive</button>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
     </div>
 </div>
+{% endblock %}
+
+{% block modals %}
+
+<div class="modal-centred" id="new-companion-modal">
+    <button onclick="toggleModal('#new-companion-modal')" class="modal-close-button">
+        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#000000">
+            <path
+                d="m256-168-88-88 224-224-224-224 88-88 224 224 224-224 88 88-224 224 224 224-88 88-224-224-224 224Z" />
+        </svg>
+    </button>
+
+    <form onsubmit="newCompanion()">
+        <div class="columns">
+            <div class="column">
+                <label>
+                    Passport Name<br>
+                    <input type="text" id="add-companion-passport-name" required>
+                </label>
+
+                <label>
+                    Passport Number<br>
+                    <input type="text" id="add-companion-passport-number" required>
+                </label>
+
+                <label>
+                    Nationality Code (On Passport)<br>
+                    <input type="text" id="add-companion-passport-nationality" required>
+                </label>
+
+                <label>
+                    Passport Authority<br>
+                    <input type="text" id="add-companion-passport-authority" required>
+                </label>
+            </div>
+
+            <div class="column">
+                <label>
+                    Passport Expiry<br>
+                    <input type="date" id="add-companion-passport-expiry" required>
+                </label>
+
+                <label>
+                    Date of Birth<br>
+                    <input type="date" id="add-companion-passport-dob" required>
+                </label>
+
+                <label>
+                    Passport Sex<br>
+                    <select id="add-companion-passport-sex" required>
+                        <option value="X">X</option>
+                        <option value="M" selected>M</option>
+                        <option value="F">F</option>
+                    </select>
+                </label>
+
+                <input type="submit" value="Add Companion" required>
+            </div>
+        </div>
+    </form>
+</div>
+
 {% endblock %}

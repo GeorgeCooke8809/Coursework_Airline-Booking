@@ -22,7 +22,9 @@ from users import (
     add_companion,
     get_companion_details,
     edit_guest,
-    get_guest_support_representative
+    get_guest_support_representative,
+    favourite_companion,
+    disable_companion
 )
 from flights import (
     create_route,
@@ -783,6 +785,41 @@ def api_edit_password():
         return jsonify({
             "code": 500,
             "message": "Something went wrong, please try again later or contact support."
+        })
+
+    return jsonify({
+        "code": 200,
+        "message": ""
+    })
+
+# Guest Profile COmpanions Page
+@api.route("/favourite-companion", methods=["POST"])
+def api_favourite_companion():
+    request_json = request.get_json()
+
+    try:
+        favourite_companion(request_json["companionID"])
+    except:
+        return jsonify({
+            "code": 500,
+            "message": ""
+        })
+
+    return jsonify({
+        "code": 200,
+        "message": ""
+    })
+
+@api.route("/archive-companion", methods=["POST"])
+def api_archive_companion():
+    request_json = request.get_json()
+
+    try:
+        disable_companion(request_json["companionID"])
+    except:
+        return jsonify({
+            "code": 500,
+            "message": ""
         })
 
     return jsonify({
