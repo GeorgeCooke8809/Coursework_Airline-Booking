@@ -125,7 +125,7 @@ def guest_profile_bookings_page():
     return render_template("guest-profile-bookings.html",
                            guest_details=get_guest_details(session["user_id"], "guest"),
                            support_details=get_guest_support_representative(session["user_id"]),
-                           bookings=get_all_guest_bookings(session["user_id"])
+                           bookings=get_all_guest_bookings(session["user_id"]) # TODO: Could be nice to have an option to reverse the order
         )
 
 @guest_portal.route("/guest-profile-companions", methods=["GET"])
@@ -135,5 +135,5 @@ def guest_profile_companions_page():
 
     return render_template("guest-profile-companions.html",
                            guest_details=get_guest_details(session["user_id"], "guest"),
-                           support_details=get_guest_support_representative(session["user_id"]) # TODO: Could be nice to have an option to reverse the order
+                           support_details=get_guest_support_representative(session["user_id"])
         )
