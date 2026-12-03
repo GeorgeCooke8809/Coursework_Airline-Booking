@@ -231,7 +231,7 @@ async function deleteGuest(guest_id) {
 }
 
 async function deleteStaff(table, id) {
-    console.log(`Deleting guest ${guest_id}`)
+    console.log(`Deleting staff ${guest_id}`)
 
     response = await fetch("/api/delete-staff", {
         method: "POST",
@@ -272,19 +272,20 @@ async function login() {
 
     if (response_json.code == 200) {
         if (response_json.page == "guest") {
-            console.log("Redirecting to guest page") // TODO: Make login redirect to guest page
+            console.log("Redirecting to guest page")
             window.location.replace("/")
         } else if (response_json.page == "support") {
-            console.log("Redirecting to customer support page") // TODO: Make login redirect to customer support page
+            console.log("Redirecting to customer support page")
+            window.location.replace("/employee/support-all-guests")
         } else if (response_json.page == "operations") {
-            console.log("Redirecting to flight operations manager portal") // TODO: Make login redirect to flight operations page
+            console.log("Redirecting to flight operations manager portal")
+            window.location.replace("/employee/operations")
         } else if (response_json.page == "admin") {
             console.log("Redirecting to admin portal")
             window.location.replace("/employee/admin")
-        } else if (response_json.page == "gate") {
-            console.log("Redirecting to gate agent portal") // TODO: Make login redirect to gate agent page
-        } else if (response_json.page == "check-in") {
-            console.log("Redirecting to check-in agent portal") // TODO: Make login redirect to check-in agent page
+        } else if (response_json.page == "gate" || response_json.page == "check-in") {
+            console.log("Redirecting to gate/check-in agent portal")
+            window.location.replace("/employee/gate-check-flights")
         }
     }
     else {
