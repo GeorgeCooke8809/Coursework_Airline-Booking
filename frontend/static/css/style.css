@@ -944,3 +944,118 @@ button {
 .guest_details_container div {
     gap: 10px;
 }
+
+/* Guest Your Profile Page */
+#guest-profile-layout {
+    height: calc(100vh - 88px);
+}
+
+.guest-profile-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    border-radius: 0px;
+    border-style: solid;
+    border-color: black;
+    border-width: 2px;
+    margin: 20px;
+    padding: 10px 20px;
+    min-width: 250px;
+    box-sizing: border-box;
+    height: calc(100vh - 128px);
+}
+
+.guest-profile-menu h2 {
+    display: flex;
+    text-align: center;
+    box-sizing: border-box;
+    width: calc(100% - 30px);
+
+    margin: 10px;
+
+    font-size: 40px;
+    word-wrap: normal;
+}
+
+.guest-profile-menu ul {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: space-between;
+
+    padding: 0px;
+    margin: 0px;
+}
+
+.guest-profile-menu li {
+    all: unset;
+
+    display: flex;
+    align-items: center;
+
+    font-size: 35px;
+}
+
+.guest-profile-menu a {
+    color: var(--dark-lvl-2);
+    text-decoration: none;
+}
+
+.guest-profile-menu a.guest-profile-menu-link-current {
+    color: black;
+    text-decoration: underline;
+}
+
+.menu-separator {
+    width: 100%;
+}
+
+#support-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+
+    padding: 5px 10px;
+    margin-bottom: 10px;
+
+    border-radius: var(--standard-border-radius);
+    border-style: solid;
+    border-color: black;
+    border-width: 2px;
+
+    background-color: var(--cta-colour);
+
+    font-size: 15px;
+}
+
+#support-card h4 {
+    margin: 0px;
+}
+
+a.guest-profile-log-out {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--standard-border-radius);
+    border-color: var(--dark-lvl-3);
+    border-style: solid;
+    border-width: 1px;
+
+    padding: 5px 7px;
+
+    background-color: var(--dark-lvl-2);
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 20px;
+    box-sizing: border-box;
+
+    width: 100%;
+}
+
+a.guest-profile-log-out:hover {
+    background-color: var(--dark-bg);
+}

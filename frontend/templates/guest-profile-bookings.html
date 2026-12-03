@@ -1,0 +1,96 @@
+{% extends 'base-guest.html' %}
+
+{% block scripts %}
+{% endblock %}
+
+{% block content %}
+<div id="guest-profile-layout">
+    <div class="columns">
+        <div class="guest-profile-menu">
+            <div class="menu-separator">
+                <h2>{{ guest_details["firstName"] }} {{ guest_details["lastName"] }}</h2>
+                <ul>
+                    <li><a href="/guest-profile">Your Profile</a></li>
+                    <li><a href="." class="guest-profile-menu-link-current">Your Bookings</a></li> <!-- * Current -->
+                    <li><a href="/guest-profile-companions">Your Companions</a></li>
+                </ul>
+            </div>
+
+            <div class="menu-separator">
+                <div id="support-card">
+                    <h4>Your Customer Support Rep</h4>
+                    <label>{{ support_details["firstName"] }} - {{ support_details["phoneNo"] }}</label>
+                </div>
+
+                <a href="/logout" class="guest-profile-log-out">Sign Out</a>
+            </div>
+        </div>
+
+        <div class="column">
+            {% for flight in bookings["past"] %}
+            <div class="flight-search-card">
+                <div class="columns flight-search-card-content">
+                    <div class="column">
+                        <h3>{{ flight[1] }}</h3>
+                        <label>{{ flight[2] }}</label>
+                        <label>{{ flight[3].strftime("%d.%m.%Y at %H:%M") }}</label>
+                    </div>
+
+                    <div class="column">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px"
+                            fill="#000000">
+                            <path
+                                d="M19.95,39.38l-3.88-7.45L8.55,27.98l1.63-1.6L17,27.58l6.7-6.7L8.83,14.52l2.13-2.08l18.1,3.08l6.43-6.45q0.65-0.65 1.69-0.65T38.9,9.07q0.67,0.73 0.67,1.76t-0.65,1.69l-6.4,6.4l3.03,18.13L33.43,39.2L27.1,24.3L20.4,31l1.1,6.8l-1.55,1.58Z" />
+                        </svg>
+                    </div>
+
+                    <div class="column">
+                        <h3>{{ flight[5] }}</h3>
+                        <label>{{ flight[6] }}</label>
+                        <label>{{ flight[8].strftime("%d.%m.%Y at %H:%M") }}</label>
+                    </div>
+
+                    <div class="column">
+                        <label>{{ flight[9] }} Pax.</label>
+                    </div>
+                </div>
+
+                <a class="link-button-dark" href="/guest-view-booking-details/{{ flight[0] }}">View Details</a>
+            </div>
+            {% endfor %}
+
+            {% for flight in bookings["future"] %}
+            <div class="flight-search-card">
+                <div class="columns flight-search-card-content">
+                    <div class="column">
+                        <h3>{{ flight[1] }}</h3>
+                        <label>{{ flight[2] }}</label>
+                        <label>{{ flight[3].strftime("%d.%m.%Y at %H:%M") }}</label>
+                    </div>
+
+                    <div class="column">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px"
+                            fill="#000000">
+                            <path
+                                d="M19.95,39.38l-3.88-7.45L8.55,27.98l1.63-1.6L17,27.58l6.7-6.7L8.83,14.52l2.13-2.08l18.1,3.08l6.43-6.45q0.65-0.65 1.69-0.65T38.9,9.07q0.67,0.73 0.67,1.76t-0.65,1.69l-6.4,6.4l3.03,18.13L33.43,39.2L27.1,24.3L20.4,31l1.1,6.8l-1.55,1.58Z" />
+                        </svg>
+                    </div>
+
+                    <div class="column">
+                        <h3>{{ flight[5] }}</h3>
+                        <label>{{ flight[6] }}</label>
+                        <label>{{ flight[8].strftime("%d.%m.%Y at %H:%M") }}</label>
+                    </div>
+
+                    <div class="column">
+                        <label>{{ flight[9] }} Pax.</label>
+                    </div>
+                </div>
+
+                <a class="link-button-dark" href="/guest-view-booking-details/{{ flight[0] }}">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

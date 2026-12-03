@@ -94,6 +94,8 @@ def get_guest_details(Session: Session, guest_id: int, caller_type: str) -> dict
 
     if caller_type in ["admin", "support"]:
         to_return.update({"password": guest.password})
+
+    LOGGER.debug(f"{to_return = }")
     
     return to_return
 
@@ -275,7 +277,7 @@ def edit_guest(session: Session, guest_id: int, airline_employee_id: int = None,
             LOGGER.error("Email is invalid format")
             raise InvalidEmailException
 
-        if check_email_already_in_use(session, email):
+        if check_email_already_in_use(session, email, guest_id):
             LOGGER.error("The email given is already in use")
             raise InvalidEmailException
 

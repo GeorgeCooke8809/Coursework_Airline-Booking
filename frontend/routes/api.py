@@ -676,15 +676,25 @@ def api_mark_arrived():
     })
 
 # Support Guest Details Page
-@api.route("/edit-guest-details", methods=["POST"])
+@api.route("/edit-guest-details", methods=["POST"]) # TODO: Cannot update unless changing email as is already in database
 def api_edit_guest_details():
     request_json = request.get_json()
 
-    if session["user_type"] != "support" or get_guest_support_representative(request_json["guestID"])["id"] != session["user_id"]:
-        return jsonify({
-            "code": 401,
-            "message": "You are not authorized for this action"
-        })
+    if "guestID" in request_json:
+        if session["user_type"] != "support" or get_guest_support_representative(request_json["guestID"])["id"] != session["user_id"]:
+            return jsonify({
+                "code": 401,
+                "message": "You are not authorized for this action"
+            })
+        guest_id = request_json["guestID"]
+    else:
+        if "user_type" not in session or session["user_type"] != "guest":
+            return jsonify({
+                "code": 401,
+                "message": "You are not authorized for this action"
+            })
+
+        guest_id = session["user_id"]
 
     if len(request_json["first_name"]) > 34 or request_json["first_name"] == "":
         return jsonify({
@@ -719,21 +729,56 @@ def api_edit_guest_details():
             "message": "Phone cannot be greater than 14 characters."
         })
 
-    if request_json["password"] == "":
-        return jsonify({
-            "code": 403,
-            "message": "Password cannot be empty."
-        })
+    if "password" in request_json:
+        if request_json["password"] == "":
+            return jsonify({
+                "code": 403,
+                "message": "Password cannot be empty."
+            })
+
+        edit_guest(guest_id, password=request_json["password"])
 
     try:
-        edit_guest(request_json["guestID"],
+        edit_guest(guest_id,
                    session["user_id"],
                    request_json["first_name"],
                    request_json["last_name"],
                    request_json["email"],
                    request_json["phone"],
-                   request_json["password"]
         )
+    except:
+        return jsonify({
+            "code": 500,
+            "message": "Something went wrong, please try again later or contact support."
+        })
+
+    return jsonify({
+        "code": 200,
+        "message": ""
+    })
+
+@api.route("/update-guest-password", methods=["POST"])
+def api_edit_password():
+    request_json = request.get_json()
+
+    if "guestID" in request_json:
+        if session["user_type"] != "support" or get_guest_support_representative(request_json["guestID"])["id"] != session["user_id"]:
+            return jsonify({
+                "code": 401,
+                "message": "You are not authorized for this action"
+            })
+        guest_id = request_json["guestID"]
+    else:
+        if "user_type" not in session or session["user_type"] != "guest":
+            return jsonify({
+                "code": 401,
+                "message": "You are not authorized for this action"
+            })
+
+        guest_id = session["user_id"]
+
+    try:
+        edit_guest(guest_id, password=request_json["password"])
     except:
         return jsonify({
             "code": 500,

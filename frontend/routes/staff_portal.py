@@ -99,7 +99,7 @@ def support_all_guests_page():
     )
 
 @staff_portal.route("/support-guest-details/<guest_id>", methods=["GET"])
-def support_specific_guest(guest_id: int):
+def support_specific_guest(guest_id: int): # ! Takes AGEEEEES to load - Getting flight duration is v. slow
     if session["user_type"] != "support" or session["user_id"] != get_guest_support_representative(guest_id)["id"]:
         return redirect("/")
 
