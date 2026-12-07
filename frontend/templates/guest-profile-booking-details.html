@@ -53,6 +53,30 @@
                     </button>
                 </div>
             </div>
+            <div id="booking-companion-container">
+                {% for companion in booking_details["companions"] %}
+                <div class="profile-bookings-details-seat-select-companion-card" id="companion-card-{{ companion[0] }}">
+                    <div>
+                        <h4>{{ companion[1] }}</h4>
+                        <div class="columns">
+                            <label>DOB: {{ companion[2].strftime("%d.%m.%Y") }}</label>
+                            <label>Expiry: {{ companion[3].strftime("%d.%m.%Y") }}</label>
+                        </div>
+                    </div>
+                    <div class="seat-select-companion-card-right-details">
+                        <button class="guest-profile-companion-seat-change-button"
+                            id="companion-seat-{{ companion[0] }}">{{ companion[4] }}</button>
+                        <button class="remove-companion-seat-select-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px"
+                                fill="#FFFFFF">
+                                <path
+                                    d="M12.45,37.65l-2.1-2.1L21.9,24L10.35,12.45l2.1-2.1L24,21.9L35.55,10.35l2.1,2.1L26.1,24L37.65,35.55l-2.1,2.1L24,26.1L12.45,37.65Z" />
+                            </svg>
+                        </button> <!-- TODO: Add functionality to remove companion button -->
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
         </div>
     </div>
 </div>

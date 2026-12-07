@@ -9,6 +9,7 @@
     --dark-lvl-2: #4B4D52;
     --dark-lvl-3: #C4C7CF;
     --dark-lvl-4: #d8dae0;
+    --dark-lvl-5: #eceef1;
 
     --modal-cover-opacity: 0.5;
     --modal-cover-colour: #303030;
@@ -810,6 +811,7 @@ button {
 }
 
 .seat-select-companion-card-right-details {
+    /* Used in guest profile bookings details */
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -1128,4 +1130,42 @@ a.guest-profile-log-out:hover {
     width: 100%;
     padding-right: 20px;
     padding-top: 20px;
+}
+
+.guest-profile-companion-seat-change-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-bg);
+    font-size: 30px;
+    width: 65px;
+    height: 65px;
+    border-radius: var(--standard-border-radius);
+    font-weight: bold;
+    background-color: var(--light-bg);
+    border-style: none;
+}
+
+.guest-profile-companion-seat-change-button:hover {
+    background-color: var(--dark-lvl-5);
+}
+
+.profile-bookings-details-seat-select-companion-card {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0px;
+    padding: 5px;
+    box-sizing: border-box;
+    background-color: var(--dark-lvl-4);
+    border-radius: var(--standard-border-radius);
+    border-style: solid;
+    border-width: 2px;
+    border-color: black;
+}
+
+.profile-bookings-details-seat-select-companion-card h4 {
+    margin: 0px;
+    font-size: 20px;
 }

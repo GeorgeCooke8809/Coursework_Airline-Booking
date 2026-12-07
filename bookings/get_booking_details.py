@@ -25,8 +25,10 @@ def get_booking_details(session: Session, booking_id: int) -> dict:
             "paymentStatus": <payment_status_cleared>: bool
             "companions": [
                 (
+                    <companion_id>: int,
                     <companion_passport_name>: str,
                     <companion_date_of_birth>: date,
+                    <companion_expiry>: date,
                     <seat_id>: str,
                     <booking_seat_id>: str
                 )
@@ -54,8 +56,10 @@ def get_booking_details(session: Session, booking_id: int) -> dict:
 
     for seat in booking.seats:
         companions.append((
+            seat.companion.companion_id,
             seat.companion.passport_name,
             seat.companion.date_of_birth,
+            seat.companion.passport_expiry,
             seat.seat_id,
             seat.booking_seat_id
         ))
