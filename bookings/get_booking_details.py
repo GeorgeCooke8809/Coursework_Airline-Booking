@@ -17,6 +17,7 @@ def get_booking_details(session: Session, booking_id: int) -> dict:
 
     ## Return Format:
         {
+            "flightStatus": <flight_status>: str,
             "departureName": <flight_departure_airport_name>: str,
             "arrivalName": <flight_destination_airport_name>: str,
             "departureDatetime": <flight_departure_time>: datetime,
@@ -68,6 +69,7 @@ def get_booking_details(session: Session, booking_id: int) -> dict:
     departure_datetime_utc = booking.flight.scheduled_departure_datetime_utc
 
     return {
+        "flightStatus": booking.flight.status,
         "departureName": route.origin.name,
         "arrivalName": route.destination.name,
         "departureDatetime": departure_datetime_utc,

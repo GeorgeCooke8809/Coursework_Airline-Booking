@@ -30,7 +30,7 @@
             <h2>{{ booking_details["departureName"] }} to {{ booking_details["arrivalName"] }}</h2>
             <div class="columns" id="booking-details-top-info-container">
                 <div class="column">
-                    <label>Departure Date: {{ booking_details["departureDatetimeLocal"].strftime("%d.%m.%Y") }}</label>
+                    <label>Departure Date: {{ booking_details["departureDatetime"].strftime("%d.%m.%Y") }}</label>
                     <label>
                         Departure Time (Local): {{ booking_details["departureDatetimeLocal"].strftime("%H:%M")}}
                     </label>
@@ -40,6 +40,11 @@
                         {{ booking_details["flightDuration"].seconds // 3600 }}:{{
                         (booking_details["flightDuration"].seconds % 3600) // 60 }}
                     </label>
+                    {% if booking_details["flightStatus"] == "scheduled" and booking_details["departureDatetime"] <
+                        datetime.now() %} <label> Status: Delayed</label>
+                        {% else %}
+                        <label> Status: {{ booking_details["flightStatus"].capitalize() }}</label>
+                        {% endif %}
                 </div>
 
                 <div class="column">
@@ -63,9 +68,13 @@
                             <label>Expiry: {{ companion[3].strftime("%d.%m.%Y") }}</label>
                         </div>
                     </div>
+
+                    {% if booking_details["flight_status"] == "scheduled" %}
                     <div class="seat-select-companion-card-right-details">
                         <button class="guest-profile-companion-seat-change-button"
-                            id="companion-seat-{{ companion[0] }}">{{ companion[4] }}</button>
+                            id="companion-seat-{{ companion[0] }}">
+                            {{ companion[4] }}
+                        </button>
                         <button class="remove-companion-seat-select-button">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px"
                                 fill="#FFFFFF">
@@ -74,6 +83,11 @@
                             </svg>
                         </button> <!-- TODO: Add functionality to remove companion button -->
                     </div>
+                    {% else %}
+                    <button class="guest-profile-companion-seat-change-button" id="companion-seat-{{ companion[0] }}">
+                        {{companion[4] }}
+                    </button> <!-- Non functional button so I don't have to repeat styling -->
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>

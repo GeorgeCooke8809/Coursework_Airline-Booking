@@ -490,7 +490,6 @@ def api_add_unpaid_booking():
 
 @api.route("/create-companion", methods=["POST"])
 def api_create_companion():
-    # TODO: Will need to take in guest ID instead of taking from session as an argument for when support does it for them
     request_dict = request.get_json()
 
     LOGGER.debug(f"{request_dict = }")
@@ -716,6 +715,8 @@ def api_edit_guest_details():
             "code": 403,
             "message": "Email must be of correct format and no more than 124 characters long."
         })
+
+    # TODO: Add validation for email already in other tables
 
     phone = request_json["phone"].replace(" ", "") # Remove any spaces added to phone number
         

@@ -97,8 +97,6 @@ async function assignSeat(seatID) { // Assigns the clicked seat to the index of 
 
     new_seat.classList = "seat-button-selected"
     new_seat.disabled = true
-
-    // TODO: Update the items in the display DOM
 }
 
 async function newCompanion() { // Sends a create companion call to the API then adds companion to available companion list without refreshing page
