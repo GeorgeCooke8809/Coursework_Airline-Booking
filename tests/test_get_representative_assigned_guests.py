@@ -69,7 +69,7 @@ def test_get_representative_assigned_guests_all_valid_one_with_flight(session: S
         "George",
         "Cooke",
         datetime.combine(date.today() + timedelta(days=1), time(11, 30)),
-        "30.11.2026 - 11:30"
+        datetime.combine(date.today() + timedelta(days=1), time(11, 30), tzinfo=UTC).strftime("%d.%m.%Y - %H:%M")
     )]
 
 

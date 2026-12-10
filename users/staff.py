@@ -193,7 +193,7 @@ def edit_airline_employee(session: Session, airline_employee_id: int, first_name
             LOGGER.error("Email is invalid format")
             raise InvalidEmailException
 
-        if check_email_already_in_use(session, email):
+        if check_email_already_in_use(session, email, airline_employee_id, "employee"):
             LOGGER.error("The email given is already in use")
             raise InvalidEmailException
 

@@ -43,20 +43,26 @@ def test_get_booking_details_all_valid(session: Session):
     assert booking_details["paymentStatus"] == False
     assert booking_details["companions"] == [
         (
+            1,
             "George Arthur Collins Cooke",
             date(2009, 5, 7),
+            date.today() + timedelta(days=10),
             "1A",
             1
         ),
         (
+            2,
             "Jamie Allsop",
             date(2009, 5, 7),
+            date.today() + timedelta(days=10),
             "1B",
             2
         ),
         (
+            3,
             "Akil Rameez",
             date(2009, 5, 7),
+            date.today() + timedelta(days=10),
             "1C",
             3
         )
