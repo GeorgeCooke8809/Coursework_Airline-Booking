@@ -48,17 +48,19 @@ def test_get_all_guest_bookings_all_valid(session: Session):
     assert past_flight[1] == "London Heathrow Airport" # Departure Name
     assert past_flight[2] == "LHR" # Departure IATA
     assert past_flight[3] == datetime.combine(date.today() + timedelta(days=5), time(11, 30), tzinfo=UTC).astimezone(timezone("Europe/London")) # Departure local time
-    assert past_flight[4] == "John F. Kennedy International Airport" # Destination name
-    assert past_flight[5] == "JFK" # Destination IATA
-    assert past_flight[8] == 1 # No COmpanions
+    assert past_flight[4] == datetime.combine(date.today() + timedelta(days=5), time(11, 30), tzinfo=UTC).astimezone(timezone("Europe/London")).strftime("%d.%m.%Y - %H:%M") # Departure Local Time Readable
+    assert past_flight[5] == "John F. Kennedy International Airport" # Destination name
+    assert past_flight[6] == "JFK" # Destination IATA
+    assert past_flight[9] == 1 # No COmpanions
 
     assert future_flight[0] == 1
     assert future_flight[1] == "London Heathrow Airport" # Departure Name
     assert future_flight[2] == "LHR" # Departure IATA
     assert future_flight[3] == datetime.combine(date.today() + timedelta(days=1), time(11, 30), tzinfo=UTC).astimezone(timezone("Europe/London")) # Departure local time
-    assert future_flight[4] == "John F. Kennedy International Airport" # Destination name
-    assert future_flight[5] == "JFK" # Destination IATA
-    assert future_flight[8] == 1 # No COmpanions
+    assert future_flight[4] == datetime.combine(date.today() + timedelta(days=1), time(11, 30), tzinfo=UTC).astimezone(timezone("Europe/London")).strftime("%d.%m.%Y - %H:%M") # Departure Local Time Readable
+    assert future_flight[5] == "John F. Kennedy International Airport" # Destination name
+    assert future_flight[6] == "JFK" # Destination IATA
+    assert future_flight[9] == 1 # No COmpanions
 
 def test_get_all_guest_bookings_invalid_guest_does_not_exist(session: Session):
     LOGGER.critical("Expecting error")
